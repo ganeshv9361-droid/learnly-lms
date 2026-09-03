@@ -689,7 +689,7 @@ export default function StudentDashboard() {
                       <h3 className="text-xl font-bold text-white mb-1">{c.course}</h3>
                       <p className="text-xs text-gray-400 mb-6">Awarded to {user?.name}</p>
                       <button onClick={() => downloadCert(c)} className="w-full py-2.5 rounded-xl font-semibold text-xs text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:brightness-110 shadow-md shadow-purple-600/20 transition">
-                        Download Certificate ⬇
+                        Download Certificate 
                       </button>
                     </div>
                   ))}
