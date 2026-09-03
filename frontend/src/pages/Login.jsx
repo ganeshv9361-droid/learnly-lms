@@ -316,13 +316,7 @@ export default function Login({ onSwitch }) {
 
         </div>
 
-        {/* Desktop Footer badges */}
-        <footer className="hidden md:flex items-center justify-center gap-6 lg:gap-10 mt-8 text-xs text-gray-400 font-medium">
-          <span>🛡️ Secure & Trusted</span>
-          <span>✨ Learn Anywhere</span>
-          <span>🌍 Join the Community</span>
-          <span> Built for Learners</span>
-        </footer>
+        
 
       </div>
     </div>
