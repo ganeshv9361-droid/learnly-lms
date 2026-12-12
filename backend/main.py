@@ -11,9 +11,8 @@ from routes import (
     video_watch, developer, teacher_profile, ai_tutor,
     notifications, ratings, discussions, streaks,
     notes, coupons, live_classes, leaderboard, verify,
-    wishlist, profile, analytics
+    wishlist, profile, analytics, subscriptions   # <- add this
 )
-
 load_dotenv()
 models.Base.metadata.create_all(bind=engine)
 
