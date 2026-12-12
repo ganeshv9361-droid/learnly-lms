@@ -8,6 +8,7 @@ import ProfileTab from "../components/ProfileTab";
 import { useBreakpoint } from "../hooks/useBreakpoint";
 import MobileLayout from "../components/MobileLayout";
 import CourseAnalytics from "../components/CourseAnalytics";
+import InstitutePlans from '../components/InstitutePlans';
 
 export default function TeacherDashboard() {
   const { user, logout } = useAuth();
@@ -567,6 +568,7 @@ export default function TeacherDashboard() {
     ["live", "📹", "Live Classes"],
     ["coupons", "🎟", "Coupons"],
     ["analytics", "📊", "Analytics"],
+    ['plans', '🏫', 'Plans'],
   ];
 
   return (
@@ -2668,6 +2670,8 @@ export default function TeacherDashboard() {
               </div>
             </div>
           )}
+
+          {tab === 'plans' && <InstitutePlans flash={flash} />}
 
           {tab === "profile" && (
             <ProfileTab

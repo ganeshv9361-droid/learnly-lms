@@ -60,6 +60,7 @@ app.include_router(verify.router,          prefix="/api/verify-cert",     tags=[
 app.include_router(wishlist.router,  prefix="/api/wishlist",   tags=["wishlist"])
 app.include_router(profile.router,   prefix="/api/profile",    tags=["profile"])
 app.include_router(analytics.router, prefix="/api/analytics",  tags=["analytics"])
+app.include_router(subscriptions.router, prefix="/api/subscriptions", tags=["subscriptions"])
 
 @app.get("/")
 def root():

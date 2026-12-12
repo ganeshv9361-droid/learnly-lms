@@ -9,6 +9,7 @@ import Logo from "../components/Logo";
 import LeaderboardTab from "../components/LeaderboardTab";
 import NotesPanel from "../components/NotesPanel";
 import StudentProfile from "../components/StudentProfile";
+import SubscriptionPlans from '../components/SubscriptionPlans';
 
 function getYoutubeId(url) {
   const match = url?.match(
@@ -41,6 +42,7 @@ const navItems = [
   ["orders", "💳", "Orders"],
   ["referral", "🔗", "Refer"],
   ["profile", "👤", "Profile"],
+  ['subscription','⭐','Plans'],
 ];
 
 function UpcomingClasses() {
@@ -214,9 +216,7 @@ export default function StudentDashboard() {
       .catch(() => api.get("/courses/").then((r) => setCourses(r.data)));
   };
 
-  useEffect(() => {
-    loadAll();
-  }, []);
+  useEffect(() => { api.get('/subscriptions/my').catch(() => {}).finally(loadAll) }, [])
 
   const [courseThumbnails, setCourseThumbnails] = useState({});
 
@@ -2995,6 +2995,12 @@ export default function StudentDashboard() {
           {tab === "leaderboard" && (
             <div className="animate-fade-up">
               <LeaderboardTab />
+            </div>
+          )}
+
+          {tab==='subscription' && (
+            <div className="animate-fade-up">
+              <SubscriptionPlans user={user} onChange={loadAll} flash={flash} />
             </div>
           )}
 

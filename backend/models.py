@@ -331,3 +331,56 @@ class UserProfile(Base):
     twitter = Column(String, nullable=True)
     website = Column(String, nullable=True)
     updated_at = Column(DateTime(timezone=True), default=now)
+
+
+# ───────── Subscription models (monthly plans for coaching institutes) ─────────
+
+class SubscriptionPlan(Base):
+    """A monthly plan sold by an institute (teacher account).
+    One plan unlocks ALL courses owned by that institute."""
+    __tablename__ = "subscription_plans"
+    id = Column(Integer, primary_key=True, index=True)
+    institute_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    name = Column(String, nullable=False)
+    description = Column(Text, nullable=True)
+    price_monthly = Column(Float, nullable=False)
+    duration_days = Column(Integer, default=30)
+    is_active = Column(Boolean, default=True)
+    created_at = Column(DateTime(timezone=True), default=now)
+
+class Subscription(Base):
+    """A student's subscription to a plan. Renewals extend expires_at."""
+    __tablename__ = "subscriptions"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    plan_id = Column(Integer, ForeignKey("subscription_plans.id"), nullable=False)
+    status = Column(String, default="active")  # active | expired
+    started_at = Column(DateTime(timezone=True), default=now)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+    reminded = Column(Boolean, default=False)  # 3-day expiry reminder sent?
+
+class SubscriptionPayment(Base):
+    """One row per successful payment (first purchase and every renewal)."""
+    __tablename__ = "subscription_payments"
+    id = Column(Integer, primary_key=True, index=True)
+    subscription_id = Column(Integer, ForeignKey("subscriptions.id"))
+    user_id = Column(Integer, ForeignKey("users.id"))
+    plan_id = Column(Integer, ForeignKey("subscription_plans.id"))
+    institute_id = Column(Integer, ForeignKey("users.id"))
+    amount = Column(Float, nullable=False)
+    platform_fee = Column(Float, default=0.0)
+    institute_amount = Column(Float, default=0.0)
+    razorpay_order_id = Column(String, nullable=True)
+    razorpay_payment_id = Column(String, unique=True, nullable=True)
+    created_at = Column(DateTime(timezone=True), default=now)
+
+class SubscriptionEnrollment(Base):
+    """Tracks enrollments created BY a subscription, so only those are removed
+    on expiry. saved_progress restores the student's progress on renewal."""
+    __tablename__ = "subscription_enrollments"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"))
+    course_id = Column(Integer, ForeignKey("courses.id"))
+    plan_id = Column(Integer, ForeignKey("subscription_plans.id"))
+    saved_progress = Column(Float, default=0.0)
+    active = Column(Boolean, default=True)
